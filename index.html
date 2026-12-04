@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-card: rgba(22, 11, 36, 0.84);
-      --border-soft: rgba(255, 77, 166, 0.28);
+      --bg-card: rgba(22, 11, 36, 0.86);
+      --border-soft: rgba(255, 77, 166, 0.3);
       --pink: #ff3e9d;
       --orange: #ff9e00;
       --gold: #ffd166;
@@ -85,7 +85,6 @@
       font-weight: 600;
     }
 
-    /* Grade com várias fotos da Joelma */
     .fotos-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -149,11 +148,9 @@
       margin-bottom: 12px;
     }
 
-    /* Botões de Sucessos */
     .sucessos-lista {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 8px;
     }
 
@@ -162,14 +159,16 @@
       border: 1px solid rgba(255, 62, 157, 0.38);
       color: #fff;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      padding: 8px 13px;
+      padding: 9px 12px;
       border-radius: 10px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
       transition: all 0.2s ease;
     }
 
@@ -179,42 +178,60 @@
       transform: translateY(-1px);
     }
 
-    .btn-musica.tocando {
-      background: linear-gradient(90deg, #ff3e9d, #ff9e00);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 0 16px rgba(255, 62, 157, 0.5);
+    .btn-musica.ativo {
+      background: linear-gradient(90deg, rgba(255, 62, 157, 0.35), rgba(255, 158, 0, 0.3));
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 62, 157, 0.35);
     }
 
-    .status-audio {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 11.5px;
+    .musica-titulo {
+      font-weight: 600;
       color: var(--gold);
-      min-height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      font-size: 11.5px;
     }
 
-    .btn-parar-som {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      font-family: inherit;
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+    .musica-trecho {
+      font-style: italic;
+      color: #f5eefc;
+      font-size: 10.5px;
+    }
+
+    .player-box {
+      margin-top: 12px;
+      background: rgba(12, 5, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .player-status {
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .player-embed {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
       display: none;
+      margin: 0 auto 8px;
     }
 
-    .btn-parar-som.ativo {
+    .player-embed.visivel {
+      display: block;
+    }
+
+    .link-externo-faixa {
       display: inline-block;
+      font-size: 11px;
+      color: #ff85c2;
+      text-decoration: underline;
     }
 
-    /* Enquete */
     .enquete {
       text-align: center;
     }
@@ -263,7 +280,6 @@
       color: var(--gold);
     }
 
-    /* YouTube CTA */
     .youtube-area {
       text-align: center;
     }
@@ -295,7 +311,6 @@
       box-shadow: 0 10px 26px rgba(255, 158, 0, 0.45);
     }
 
-    /* Modal para ampliar foto ao clicar */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -402,29 +417,83 @@
 
     <section>
       <h2>Melhores Sucessos de Joelma</h2>
-      <p class="dica-som">Clique em uma música para tocar o trecho do nome dela na tela e no áudio</p>
+      <p class="dica-som">Clique em uma música para ouvir a voz da Joelma no vídeo oficial</p>
 
       <div class="sucessos-lista">
-        <button class="btn-musica" type="button" data-musica="Voando pro Pará" data-trecho="Eu vou tomar um tacacá... Voando pro Pará!">
-          🎵 Voando pro Pará
+        <button
+          class="btn-musica"
+          type="button"
+          data-musica="Voando pro Pará"
+          data-trecho="“Eu vou tomar um Tacacá, dançar, curtir, ficar de boa...”"
+          data-video-id="wR3jqHayULY"
+          data-start="22"
+          data-url="http://www.youtube.com/watch?v=wR3jqHayULY"
+        >
+          <span class="musica-titulo">🎵 Voando pro Pará</span>
+          <span class="musica-trecho">“Eu vou tomar um Tacacá, dançar, curtir, ficar de boa...”</span>
         </button>
-        <button class="btn-musica" type="button" data-musica="Cavalo Manco" data-trecho="Cavalo Manco!">
-          🎵 Cavalo Manco
+
+        <button
+          class="btn-musica"
+          type="button"
+          data-musica="Dançando Calypso / Cavalo Manco"
+          data-trecho="“Cavalo manco, agora eu vou te ensinar...”"
+          data-video-id="JyWz-53kgEw"
+          data-start="68"
+          data-url="http://www.youtube.com/watch?v=JyWz-53kgEw"
+        >
+          <span class="musica-titulo">🎵 Dançando Calypso (Cavalo Manco)</span>
+          <span class="musica-trecho">“Cavalo manco, agora eu vou te ensinar...”</span>
         </button>
-        <button class="btn-musica" type="button" data-musica="A Lua Me Traiu" data-trecho="A Lua Me Traiu!">
-          🎵 A Lua Me Traiu
+
+        <button
+          class="btn-musica"
+          type="button"
+          data-musica="A Lua Me Traiu"
+          data-trecho="“A Lua me traiu! Acreditei que era pra valer...”"
+          data-video-id="gh4muuuWfZo"
+          data-start="78"
+          data-url="http://www.youtube.com/watch?v=gh4muuuWfZo"
+        >
+          <span class="musica-titulo">🎵 A Lua Me Traiu</span>
+          <span class="musica-trecho">“A Lua me traiu! Acreditei que era pra valer...”</span>
         </button>
-        <button class="btn-musica" type="button" data-musica="Dançando Calypso" data-trecho="Dançando Calypso!">
-          🎵 Dançando Calypso
-        </button>
-        <button class="btn-musica" type="button" data-musica="Isso É Calypso" data-trecho="Isso É Calypso!">
-          🎵 Isso É Calypso
+
+        <button
+          class="btn-musica"
+          type="button"
+          data-musica="Isso É Calypso"
+          data-trecho="“Chegou, virou, botou pressão... Isso é Calypso!”"
+          data-video-id="Xds_SiHbY_k"
+          data-start="15"
+          data-url="http://www.youtube.com/watch?v=Xds_SiHbY_k"
+        >
+          <span class="musica-titulo">🎵 Isso É Calypso</span>
+          <span class="musica-trecho">“Chegou, virou, botou pressão... Isso é Calypso!”</span>
         </button>
       </div>
 
-      <div class="status-audio" id="status-audio">
-        <span id="texto-audio"></span>
-        <button type="button" class="btn-parar-som" id="btn-parar-som">Parar áudio</button>
+      <div class="player-box" id="player-box">
+        <p class="player-status" id="player-status">
+          Clique em um sucesso acima para tocar com a voz da Joelma.
+        </p>
+        <iframe
+          id="player-embed"
+          class="player-embed"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          title="Player oficial da música"
+        ></iframe>
+        <a
+          id="link-externo-faixa"
+          class="link-externo-faixa"
+          href="http://www.youtube.com/watch?v=wR3jqHayULY"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="display:none;"
+        >
+          Abrir no YouTube
+        </a>
       </div>
     </section>
 
@@ -446,7 +515,7 @@
       <p class="youtube-sub">Clipe oficial: Joelma — Voando Pro Pará</p>
       <a
         id="video-btn"
-        href="https://www.youtube.com/watch?v=wR3jqHayULY"
+        href="http://www.youtube.com/watch?v=wR3jqHayULY"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -466,7 +535,6 @@
   </div>
 
   <script>
-    // 1. Botões Sim e Não
     const btnSim = document.getElementById('sim');
     const btnNao = document.getElementById('nao');
     const respostaFa = document.getElementById('resposta-fa');
@@ -481,49 +549,32 @@
       respostaFa.style.color = '#fbbf24';
     });
 
-    // 2. Clique nos melhores sucessos: toca/fala o trecho do nome da música
     const botoesMusica = document.querySelectorAll('.btn-musica');
-    const textoAudio = document.getElementById('texto-audio');
-    const btnPararSom = document.getElementById('btn-parar-som');
-
-    function pararFala() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      botoesMusica.forEach((b) => b.classList.remove('tocando'));
-      btnPararSom.classList.remove('ativo');
-    }
+    const playerStatus = document.getElementById('player-status');
+    const playerEmbed = document.getElementById('player-embed');
+    const linkExternoFaixa = document.getElementById('link-externo-faixa');
 
     botoesMusica.forEach((botao) => {
       botao.addEventListener('click', () => {
         const musica = botao.dataset.musica;
         const trecho = botao.dataset.trecho;
+        const videoId = botao.dataset.videoId;
+        const start = botao.dataset.start || 0;
+        const url = botao.dataset.url;
 
-        pararFala();
-        botao.classList.add('tocando');
-        textoAudio.textContent = `🔊 Tocando trecho: "${trecho}" (${musica})`;
-        btnPararSom.classList.add('ativo');
+        botoesMusica.forEach((b) => b.classList.remove('ativo'));
+        botao.classList.add('ativo');
 
-        if ('speechSynthesis' in window) {
-          const utterance = new SpeechSynthesisUtterance(trecho);
-          utterance.lang = 'pt-BR';
-          utterance.rate = 1.05;
-          utterance.pitch = 1.15;
-          utterance.onend = () => {
-            botao.classList.remove('tocando');
-            btnPararSom.classList.remove('ativo');
-          };
-          window.speechSynthesis.speak(utterance);
-        }
+        playerStatus.textContent = `🎤 ${musica}: ${trecho}`;
+        playerEmbed.src = `https://www.youtube.com/embed/${videoId}?start=${start}&autoplay=1`;
+        playerEmbed.classList.add('visivel');
+
+        linkExternoFaixa.href = url;
+        linkExternoFaixa.textContent = `Assistir "${musica}" no YouTube`;
+        linkExternoFaixa.style.display = 'inline-block';
       });
     });
 
-    btnPararSom.addEventListener('click', () => {
-      pararFala();
-      textoAudio.textContent = 'Áudio pausado.';
-    });
-
-    // 3. Ampliar foto ao clicar
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxLegenda = document.getElementById('lightbox-legenda');
