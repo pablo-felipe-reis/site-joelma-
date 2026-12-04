@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joelma — Página de Fã</title>
+  <title>Joelma — Fan Club Oficial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-card: rgba(22, 11, 36, 0.86);
-      --border-soft: rgba(255, 77, 166, 0.3);
-      --pink: #ff3e9d;
-      --orange: #ff9e00;
+      --bg-deep: #0b0414;
+      --surface: rgba(27, 12, 46, 0.78);
+      --surface-soft: rgba(255, 255, 255, 0.05);
+      --magenta: #ff2e93;
+      --amber: #ff9e00;
       --gold: #ffd166;
-      --text: #f7f2fc;
-      --muted: #c2b4d4;
+      --text: #faf6ff;
+      --text-soft: #cbbdd9;
+      --border-glow: rgba(255, 46, 147, 0.28);
     }
 
     * {
@@ -25,496 +27,588 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       line-height: 1.55;
       color: var(--text);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 18%, rgba(255, 62, 157, 0.28), transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(255, 158, 0, 0.22), transparent 45%),
-        linear-gradient(145deg, #1b072c 0%, #0d0517 65%, #180624 100%);
+        radial-gradient(circle at 10% 10%, rgba(255, 46, 147, 0.34), transparent 38%),
+        radial-gradient(circle at 90% 18%, rgba(155, 77, 202, 0.35), transparent 42%),
+        radial-gradient(circle at 75% 90%, rgba(255, 158, 0, 0.24), transparent 45%),
+        linear-gradient(160deg, #170629 0%, #0b0414 55%, #190524 100%);
+      padding: 26px 14px 42px;
       display: flex;
       justify-content: center;
-      padding: 24px 14px;
     }
 
-    .site-shell {
+    .fanpage {
       width: 100%;
-      max-width: 780px;
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7), 0 0 32px rgba(255, 62, 157, 0.14);
+      max-width: 820px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow);
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.72), 0 0 45px rgba(255, 46, 147, 0.14);
     }
 
-    .tag-topo {
-      display: inline-block;
+    /* Hero curvo e editorial */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.14), rgba(255, 158, 0, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .selo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1.2px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       color: var(--gold);
-      background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.3);
-      padding: 2px 9px;
+      background: rgba(255, 209, 102, 0.14);
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #ff5eb3, #ffb703);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
     }
 
-    .bio p {
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ff6ec7, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
     }
 
-    .bio strong {
-      color: var(--text);
-      font-weight: 600;
+    .hero strong {
+      color: #fff;
     }
 
-    .fotos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 16px 0 20px;
-    }
-
-    .foto-card {
+    .retrato-destaque {
       position: relative;
-      border-radius: 12px;
+      border-radius: 22px;
       overflow: hidden;
-      height: 150px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      aspect-ratio: 4 / 4.2;
+      border: 2px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
       cursor: pointer;
-      background: #140822;
     }
 
-    .foto-card img {
+    .retrato-destaque img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: transform 0.35s ease, filter 0.35s ease;
+      transition: transform 0.45s ease;
     }
 
-    .foto-card:hover img {
-      transform: scale(1.07);
-      filter: brightness(1.1);
+    .retrato-destaque:hover img {
+      transform: scale(1.06);
     }
 
-    .foto-legenda {
+    .etiqueta-foto {
       position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      padding: 5px 8px;
-      font-size: 10px;
-      font-weight: 500;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(12, 5, 22, 0.82);
+      backdrop-filter: blur(8px);
       color: #fff;
-      background: linear-gradient(to top, rgba(9, 4, 16, 0.92), transparent);
-    }
-
-    .divisor {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 62, 157, 0.35), transparent);
-      margin: 18px 0;
-    }
-
-    h2 {
-      font-size: 0.95rem;
+      font-size: 10px;
       font-weight: 600;
-      text-align: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Galeria de fotos variadas */
+    .secao {
+      margin-top: 24px;
+    }
+
+    .titulo-secao {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: #fff;
       margin-bottom: 6px;
-    }
-
-    .dica-som {
-      font-size: 11px;
-      color: var(--muted);
       text-align: center;
-      margin-bottom: 12px;
     }
 
-    .sucessos-lista {
+    .subtitulo-secao {
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .mural-fotos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
     }
 
-    .btn-musica {
-      background: rgba(255, 62, 157, 0.12);
-      border: 1px solid rgba(255, 62, 157, 0.38);
-      color: #fff;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 9px 12px;
-      border-radius: 10px;
+    .item-mural {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 148px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .btn-musica:hover {
-      background: rgba(255, 62, 157, 0.28);
-      border-color: var(--pink);
-      transform: translateY(-1px);
-    }
-
-    .btn-musica.ativo {
-      background: linear-gradient(90deg, rgba(255, 62, 157, 0.35), rgba(255, 158, 0, 0.3));
-      border-color: var(--gold);
-      box-shadow: 0 0 14px rgba(255, 62, 157, 0.35);
-    }
-
-    .musica-titulo {
-      font-weight: 600;
-      color: var(--gold);
-      font-size: 11.5px;
-    }
-
-    .musica-trecho {
-      font-style: italic;
-      color: #f5eefc;
-      font-size: 10.5px;
-    }
-
-    .player-box {
-      margin-top: 12px;
-      background: rgba(12, 5, 22, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .player-status {
-      font-size: 11px;
-      color: var(--gold);
-      margin-bottom: 8px;
+    .item-mural:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(255, 46, 147, 0.28);
     }
 
-    .player-embed {
+    .item-mural img {
       width: 100%;
-      max-width: 460px;
-      aspect-ratio: 16 / 9;
-      border: none;
-      border-radius: 10px;
-      display: none;
-      margin: 0 auto 8px;
-    }
-
-    .player-embed.visivel {
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
       display: block;
     }
 
-    .link-externo-faixa {
+    .item-mural .etiqueta-foto {
+      left: 8px;
+      bottom: 8px;
+      font-size: 9.5px;
+      padding: 3px 9px;
+    }
+
+    /* Sucessos com voz real da Joelma via YouTube */
+    .faixas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .faixa-btn {
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 46, 147, 0.28);
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.22s ease;
+    }
+
+    .faixa-btn:hover {
+      background: rgba(255, 46, 147, 0.18);
+      border-color: var(--magenta);
+      transform: translateY(-2px);
+    }
+
+    .faixa-btn.ativa {
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.34), rgba(255, 158, 0, 0.22));
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(255, 46, 147, 0.3);
+    }
+
+    .faixa-nome {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .faixa-trecho {
+      font-size: 11px;
+      font-style: italic;
+      color: #f4ebff;
+    }
+
+    .faixa-meta {
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .player-oficial {
+      margin-top: 14px;
+      background: rgba(11, 4, 20, 0.85);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 22px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .player-legenda {
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 16px;
+      display: none;
+      margin: 0 auto 10px;
+    }
+
+    .video-frame.visivel {
+      display: block;
+    }
+
+    .link-yt-faixa {
       display: inline-block;
       font-size: 11px;
       color: #ff85c2;
       text-decoration: underline;
     }
 
-    .enquete {
+    /* Enquete: Sim toca "Isso é Calypso!" / Não vai para a Wikipédia */
+    .bloco-enquete {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 46, 147, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 20px;
       text-align: center;
     }
 
-    .botoes-enquete {
+    .acoes-enquete {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    .btn-sim,
-    .btn-nao {
+    .btn-sim-calypso {
+      background: linear-gradient(90deg, #ff2e93, #ff9e00);
+      color: #fff;
       border: none;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
-      padding: 8px 22px;
+      font-weight: 700;
+      padding: 10px 24px;
       border-radius: 999px;
       cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 46, 147, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-nao-wiki {
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-sim {
-      background: #16a34a;
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
-    }
-
-    .btn-nao {
-      background: #dc2626;
-      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
-    }
-
-    .btn-sim:hover,
-    .btn-nao:hover {
-      transform: scale(1.05);
-      filter: brightness(1.08);
-    }
-
-    #resposta-fa {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 20px;
-      color: var(--gold);
-    }
-
-    .youtube-area {
-      text-align: center;
-    }
-
-    .youtube-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    #video-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      text-decoration: none;
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       padding: 10px 22px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #ff3e9d, #ff9e00);
-      box-shadow: 0 6px 20px rgba(255, 62, 157, 0.4);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sim-calypso:hover,
+    .btn-nao-wiki:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-nao-wiki:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    #msg-enquete {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      min-height: 18px;
+    }
+
+    /* Destaque maior sucesso */
+    .destaque-hit {
+      text-align: center;
+      padding: 18px 14px 6px;
+    }
+
+    .btn-maior-sucesso {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2e93, #ff9e00);
+      box-shadow: 0 8px 26px rgba(255, 158, 0, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    #video-btn:hover {
+    .btn-maior-sucesso:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(255, 158, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(255, 46, 147, 0.45);
     }
 
-    .lightbox {
+    /* Modal de foto */
+    .modal-foto {
       position: fixed;
       inset: 0;
-      background: rgba(6, 2, 12, 0.88);
+      background: rgba(7, 2, 14, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       z-index: 999;
     }
 
-    .lightbox.aberto {
+    .modal-foto.aberto {
       display: flex;
     }
 
-    .lightbox-box {
-      max-width: 540px;
+    .modal-conteudo {
+      max-width: 520px;
       width: 100%;
-      background: #190929;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
+      background: #1b0a2e;
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
       overflow: hidden;
-      text-align: center;
     }
 
-    .lightbox-box img {
+    .modal-conteudo img {
       width: 100%;
-      max-height: 70vh;
+      max-height: 72vh;
       object-fit: contain;
-      background: #0b0314;
+      background: #090312;
       display: block;
     }
 
-    .lightbox-rodape {
-      padding: 10px 14px;
+    .modal-barra {
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11.5px;
     }
 
-    .fechar-lb {
-      background: var(--pink);
-      border: none;
+    .btn-fechar-modal {
+      background: var(--magenta);
       color: #fff;
+      border: none;
       font-family: inherit;
       font-size: 11px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 8px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
-    @media (max-width: 600px) {
-      .fotos-grid {
+    @media (max-width: 700px) {
+      .hero {
         grid-template-columns: 1fr;
       }
-      .foto-card {
-        height: 180px;
+      .mural-fotos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .faixas-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <main class="site-shell">
-    <header class="bio">
-      <span class="tag-topo">Rainha do Calypso</span>
-      <h1>Essa é a Joelma!</h1>
-      <p>
-        Ela é uma <strong>cantora, dançarina e intérprete brasileira</strong> consagrada nacionalmente, referência absoluta do ritmo Calypso.
-      </p>
-      <p>
-        Reconhecida pela <strong>potência vocal</strong>, coreografias intensas, o famoso bater de cabelo e figurinos marcantes que lotam shows pelo Brasil.
-      </p>
-    </header>
-
-    <section class="fotos-grid" aria-label="Fotos da Joelma">
-      <div class="foto-card" data-titulo="Joelma em apresentação no palco">
-        <img
-          src="https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/09/Joelma-the-town.jpg?w=1200&h=675&crop=1"
-          alt="Joelma em apresentação no palco"
-        />
-        <span class="foto-legenda">No palco</span>
+  <main class="fanpage">
+    <section class="hero">
+      <div>
+        <span class="selo">✨ Rainha do Calypso</span>
+        <h1>Essa é a Joelma!</h1>
+        <p>
+          Cantora, dançarina e intérprete paraense que marcou gerações com a energia do <strong>Calypso</strong>, potência vocal e presença de palco única.
+        </p>
+        <p>
+          Do clássico <strong>bater de cabelo</strong> aos figurinos cheios de brilho, cada show é uma celebração da música do Pará.
+        </p>
       </div>
 
-      <div class="foto-card" data-titulo="Joelma batendo cabelo ao vivo">
+      <div class="retrato-destaque" data-titulo="Joelma em retrato oficial">
         <img
-          src="https://conteudo.imguol.com.br/c/entretenimento/51/2016/11/10/10nov2016---acompanhada-de-suas-dancarinas-joelma-bate-cabelo-durante-gravacao-do-primeiro-dvd-de-sua-carreira-solo-que-aconteceu-em-uma-casa-de-shows-na-zona-sul-de-sao-paulo-1478816726786_v2_3x4.jpg"
-          alt="Joelma batendo cabelo ao vivo"
+          src="https://upload.wikimedia.org/wikipedia/commons/6/60/2023-05-22_Joelma_%28cropped%2901.JPG?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original"
+          alt="Joelma sorrindo com cabelos loiros e adereço de penas"
         />
-        <span class="foto-legenda">Bater de cabelo</span>
-      </div>
-
-      <div class="foto-card" data-titulo="Figurino brilhante nos shows">
-        <img
-          src="https://vivaacidadenews.com.br/wp-content/uploads/2026/01/SaveClip.App_618709442_18505316863072205_6455371297415363143_n-1077x650.jpg"
-          alt="Figurino brilhante nos shows da Joelma"
-        />
-        <span class="foto-legenda">Figurino e energia</span>
+        <span class="etiqueta-foto">Joelma • Rainha</span>
       </div>
     </section>
 
-    <div class="divisor"></div>
+    <section class="secao">
+      <h2 class="titulo-secao">Galeria da Joelma</h2>
+      <p class="subtitulo-secao">Toque em qualquer foto para ampliar</p>
 
-    <section>
-      <h2>Melhores Sucessos de Joelma</h2>
-      <p class="dica-som">Clique em uma música para ouvir a voz da Joelma no vídeo oficial</p>
+      <div class="mural-fotos">
+        <div class="item-mural" data-titulo="Joelma brilhando no palco">
+          <img
+            src="https://vivaacidadenews.com.br/wp-content/uploads/2026/01/SaveClip.App_618709442_18505316863072205_6455371297415363143_n-1077x650.jpg"
+            alt="Joelma no palco com figurino brilhante"
+          />
+          <span class="etiqueta-foto">No palco</span>
+        </div>
 
-      <div class="sucessos-lista">
+        <div class="item-mural" data-titulo="O icônico bater de cabelo">
+          <img
+            src="https://conteudo.imguol.com.br/c/entretenimento/51/2016/11/10/10nov2016---acompanhada-de-suas-dancarinas-joelma-bate-cabelo-durante-gravacao-do-primeiro-dvd-de-sua-carreira-solo-que-aconteceu-em-uma-casa-de-shows-na-zona-sul-de-sao-paulo-1478816726786_v2_1x1.jpg"
+            alt="Joelma batendo cabelo durante show"
+          />
+          <span class="etiqueta-foto">Bater de cabelo</span>
+        </div>
+
+        <div class="item-mural" data-titulo="Apresentação ao vivo">
+          <img
+            src="https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/09/Joelma-the-town.jpg?w=1200&h=675&crop=1"
+            alt="Joelma cantando ao vivo no palco"
+          />
+          <span class="etiqueta-foto">Ao vivo</span>
+        </div>
+
+        <div class="item-mural" data-titulo="Estilo e carisma">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/6/60/2023-05-22_Joelma_%28cropped%2901.JPG?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original"
+            alt="Retrato da cantora Joelma"
+          />
+          <span class="etiqueta-foto">Estilo Calypso</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Melhores Sucessos (Voz da Joelma)</h2>
+      <p class="subtitulo-secao">Clique em uma música para ouvir a voz real da Joelma no trecho do hit</p>
+
+      <div class="faixas-grid">
         <button
-          class="btn-musica"
+          class="faixa-btn"
           type="button"
-          data-musica="Voando pro Pará"
+          data-titulo="Voando pro Pará"
           data-trecho="“Eu vou tomar um Tacacá, dançar, curtir, ficar de boa...”"
           data-video-id="wR3jqHayULY"
           data-start="22"
           data-url="http://www.youtube.com/watch?v=wR3jqHayULY"
         >
-          <span class="musica-titulo">🎵 Voando pro Pará</span>
-          <span class="musica-trecho">“Eu vou tomar um Tacacá, dançar, curtir, ficar de boa...”</span>
+          <span class="faixa-nome">🎵 Voando pro Pará</span>
+          <span class="faixa-trecho">“Eu vou tomar um Tacacá, dançar, curtir, ficar de boa...”</span>
+          <span class="faixa-meta">Tocar trecho com a voz da Joelma</span>
         </button>
 
         <button
-          class="btn-musica"
+          class="faixa-btn"
           type="button"
-          data-musica="Dançando Calypso / Cavalo Manco"
+          data-titulo="Dançando Calypso / Cavalo Manco"
           data-trecho="“Cavalo manco, agora eu vou te ensinar...”"
           data-video-id="JyWz-53kgEw"
           data-start="68"
           data-url="http://www.youtube.com/watch?v=JyWz-53kgEw"
         >
-          <span class="musica-titulo">🎵 Dançando Calypso (Cavalo Manco)</span>
-          <span class="musica-trecho">“Cavalo manco, agora eu vou te ensinar...”</span>
+          <span class="faixa-nome">🎵 Dançando Calypso (Cavalo Manco)</span>
+          <span class="faixa-trecho">“Cavalo manco, agora eu vou te ensinar...”</span>
+          <span class="faixa-meta">Tocar trecho com a voz da Joelma</span>
         </button>
 
         <button
-          class="btn-musica"
+          class="faixa-btn"
           type="button"
-          data-musica="A Lua Me Traiu"
+          data-titulo="A Lua Me Traiu"
           data-trecho="“A Lua me traiu! Acreditei que era pra valer...”"
           data-video-id="gh4muuuWfZo"
           data-start="78"
           data-url="http://www.youtube.com/watch?v=gh4muuuWfZo"
         >
-          <span class="musica-titulo">🎵 A Lua Me Traiu</span>
-          <span class="musica-trecho">“A Lua me traiu! Acreditei que era pra valer...”</span>
+          <span class="faixa-nome">🎵 A Lua Me Traiu</span>
+          <span class="faixa-trecho">“A Lua me traiu! Acreditei que era pra valer...”</span>
+          <span class="faixa-meta">Tocar trecho com a voz da Joelma</span>
         </button>
 
         <button
-          class="btn-musica"
+          class="faixa-btn"
           type="button"
-          data-musica="Isso É Calypso"
+          data-titulo="Isso É Calypso"
           data-trecho="“Chegou, virou, botou pressão... Isso é Calypso!”"
           data-video-id="Xds_SiHbY_k"
           data-start="15"
           data-url="http://www.youtube.com/watch?v=Xds_SiHbY_k"
         >
-          <span class="musica-titulo">🎵 Isso É Calypso</span>
-          <span class="musica-trecho">“Chegou, virou, botou pressão... Isso é Calypso!”</span>
+          <span class="faixa-nome">🎵 Isso É Calypso</span>
+          <span class="faixa-trecho">“Chegou, virou, botou pressão... Isso é Calypso!”</span>
+          <span class="faixa-meta">Tocar trecho com a voz da Joelma</span>
         </button>
       </div>
 
-      <div class="player-box" id="player-box">
-        <p class="player-status" id="player-status">
-          Clique em um sucesso acima para tocar com a voz da Joelma.
+      <div class="player-oficial">
+        <p class="player-legenda" id="player-legenda">
+          Escolha uma faixa acima para ouvir a voz da Joelma no trecho da música.
         </p>
         <iframe
-          id="player-embed"
-          class="player-embed"
+          id="video-frame"
+          class="video-frame"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
-          title="Player oficial da música"
+          title="Voz da Joelma no trecho oficial"
         ></iframe>
         <a
-          id="link-externo-faixa"
-          class="link-externo-faixa"
+          id="link-yt-faixa"
+          class="link-yt-faixa"
           href="http://www.youtube.com/watch?v=wR3jqHayULY"
           target="_blank"
           rel="noopener noreferrer"
-          style="display:none;"
+          style="display: none;"
         >
           Abrir no YouTube
         </a>
       </div>
     </section>
 
-    <div class="divisor"></div>
+    <section class="secao bloco-enquete">
+      <h2 class="titulo-secao">Você gosta da Joelma?</h2>
+      <p class="subtitulo-secao">
+        Em <strong>Sim</strong>, toca o som dela mandando <em>“Isso é Calypso!”</em>; em <strong>Não</strong>, você vai direto para a história completa dela na Wikipédia.
+      </p>
 
-    <section class="enquete">
-      <h2>Você gosta da Joelma?</h2>
-      <div class="botoes-enquete">
-        <button id="sim" class="btn-sim" type="button">Sim</button>
-        <button id="nao" class="btn-nao" type="button">Não</button>
+      <div class="acoes-enquete">
+        <button id="btn-sim-calypso" class="btn-sim-calypso" type="button">
+          🎤 Sim — Isso é Calypso!
+        </button>
+        <button id="btn-nao-wiki" class="btn-nao-wiki" type="button">
+          📖 Não — Ver história na Wikipédia
+        </button>
       </div>
-      <p id="resposta-fa" role="status" aria-live="polite"></p>
+
+      <p id="msg-enquete" aria-live="polite"></p>
     </section>
 
-    <div class="divisor"></div>
-
-    <section class="youtube-area">
-      <h2>Clique aqui para assistir o maior sucesso da Rainha do Calypso!</h2>
-      <p class="youtube-sub">Clipe oficial: Joelma — Voando Pro Pará</p>
+    <section class="destaque-hit">
+      <h2 class="titulo-secao">Maior sucesso da Rainha do Calypso</h2>
+      <p class="subtitulo-secao">Assista ao clipe oficial de “Voando Pro Pará” no YouTube</p>
       <a
-        id="video-btn"
+        class="btn-maior-sucesso"
         href="http://www.youtube.com/watch?v=wR3jqHayULY"
         target="_blank"
         rel="noopener noreferrer"
@@ -524,82 +618,93 @@
     </section>
   </main>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <div class="lightbox-box">
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-rodape">
-        <span id="lightbox-legenda"></span>
-        <button type="button" class="fechar-lb" id="fechar-lb">Fechar</button>
+  <div class="modal-foto" id="modal-foto" aria-hidden="true">
+    <div class="modal-conteudo">
+      <img id="modal-img" src="" alt="" />
+      <div class="modal-barra">
+        <span id="modal-legenda"></span>
+        <button type="button" class="btn-fechar-modal" id="btn-fechar-modal">Fechar</button>
       </div>
     </div>
   </div>
 
   <script>
-    const btnSim = document.getElementById('sim');
-    const btnNao = document.getElementById('nao');
-    const respostaFa = document.getElementById('resposta-fa');
+    const faixas = document.querySelectorAll('.faixa-btn');
+    const videoFrame = document.getElementById('video-frame');
+    const playerLegenda = document.getElementById('player-legenda');
+    const linkYtFaixa = document.getElementById('link-yt-faixa');
+    const msgEnquete = document.getElementById('msg-enquete');
 
-    btnSim.addEventListener('click', () => {
-      respostaFa.textContent = '✨ Isso é Calypso! A Rainha do Pará comanda o show!';
-      respostaFa.style.color = '#4ade80';
-    });
+    function tocarTrechoOficial(videoId, start, titulo, trecho, url) {
+      videoFrame.src = `https://www.youtube.com/embed/${videoId}?start=${start}&autoplay=1`;
+      videoFrame.classList.add('visivel');
+      playerLegenda.textContent = `🎤 ${titulo} — ${trecho}`;
+      linkYtFaixa.href = url;
+      linkYtFaixa.textContent = `Assistir "${titulo}" no YouTube`;
+      linkYtFaixa.style.display = 'inline-block';
+    }
 
-    btnNao.addEventListener('click', () => {
-      respostaFa.textContent = '🎶 Aperta o play em "Voando Pro Pará" no YouTube que você entra no ritmo!';
-      respostaFa.style.color = '#fbbf24';
-    });
+    faixas.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        faixas.forEach((b) => b.classList.remove('ativa'));
+        btn.classList.add('ativa');
+        msgEnquete.textContent = '';
 
-    const botoesMusica = document.querySelectorAll('.btn-musica');
-    const playerStatus = document.getElementById('player-status');
-    const playerEmbed = document.getElementById('player-embed');
-    const linkExternoFaixa = document.getElementById('link-externo-faixa');
-
-    botoesMusica.forEach((botao) => {
-      botao.addEventListener('click', () => {
-        const musica = botao.dataset.musica;
-        const trecho = botao.dataset.trecho;
-        const videoId = botao.dataset.videoId;
-        const start = botao.dataset.start || 0;
-        const url = botao.dataset.url;
-
-        botoesMusica.forEach((b) => b.classList.remove('ativo'));
-        botao.classList.add('ativo');
-
-        playerStatus.textContent = `🎤 ${musica}: ${trecho}`;
-        playerEmbed.src = `https://www.youtube.com/embed/${videoId}?start=${start}&autoplay=1`;
-        playerEmbed.classList.add('visivel');
-
-        linkExternoFaixa.href = url;
-        linkExternoFaixa.textContent = `Assistir "${musica}" no YouTube`;
-        linkExternoFaixa.style.display = 'inline-block';
+        tocarTrechoOficial(
+          btn.dataset.videoId,
+          btn.dataset.start || 0,
+          btn.dataset.titulo,
+          btn.dataset.trecho,
+          btn.dataset.url
+        );
       });
     });
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxLegenda = document.getElementById('lightbox-legenda');
-    const fecharLb = document.getElementById('fechar-lb');
+    // Botão SIM: toca "Isso é Calypso!" com a voz dela no vídeo oficial
+    document.getElementById('btn-sim-calypso').addEventListener('click', () => {
+      faixas.forEach((b) => b.classList.remove('ativa'));
+      msgEnquete.textContent = '🔥 Isso é Calypso! Dá o play no player acima para ouvir a voz da Joelma!';
+      tocarTrechoOficial(
+        'Xds_SiHbY_k',
+        15,
+        'Isso É Calypso',
+        '“Chegou, virou, botou pressão... Isso é Calypso!”',
+        'http://www.youtube.com/watch?v=Xds_SiHbY_k'
+      );
+    });
 
-    document.querySelectorAll('.foto-card').forEach((card) => {
+    // Botão NÃO: redireciona para a história da Joelma na Wikipédia
+    document.getElementById('btn-nao-wiki').addEventListener('click', () => {
+      msgEnquete.textContent = '📖 Redirecionando para a história da Joelma na Wikipédia...';
+      window.location.href = 'https://pt.wikipedia.org/wiki/Joelma';
+    });
+
+    // Ampliação de fotos
+    const modalFoto = document.getElementById('modal-foto');
+    const modalImg = document.getElementById('modal-img');
+    const modalLegenda = document.getElementById('modal-legenda');
+    const btnFecharModal = document.getElementById('btn-fechar-modal');
+
+    document.querySelectorAll('.retrato-destaque, .item-mural').forEach((card) => {
       card.addEventListener('click', () => {
         const img = card.querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxLegenda.textContent = card.dataset.titulo || img.alt;
-        lightbox.classList.add('aberto');
-        lightbox.setAttribute('aria-hidden', 'false');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modalLegenda.textContent = card.dataset.titulo || img.alt;
+        modalFoto.classList.add('aberto');
+        modalFoto.setAttribute('aria-hidden', 'false');
       });
     });
 
-    fecharLb.addEventListener('click', () => {
-      lightbox.classList.remove('aberto');
-      lightbox.setAttribute('aria-hidden', 'true');
+    btnFecharModal.addEventListener('click', () => {
+      modalFoto.classList.remove('aberto');
+      modalFoto.setAttribute('aria-hidden', 'true');
     });
 
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.classList.remove('aberto');
-        lightbox.setAttribute('aria-hidden', 'true');
+    modalFoto.addEventListener('click', (e) => {
+      if (e.target === modalFoto) {
+        modalFoto.classList.remove('aberto');
+        modalFoto.setAttribute('aria-hidden', 'true');
       }
     });
   </script>
